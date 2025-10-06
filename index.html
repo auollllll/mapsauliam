@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Peta</title>
+    
+    <!-- Memuat Leaflet CSS untuk peta -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Memuat Font Awesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Menghubungkan ke file CSS eksternal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Kontainer utama aplikasi -->
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1 class="app-title"><i class="fas fa-map-marked-alt"></i> Aplikasi Peta</h1>
+        </header>
+        
+        <!-- Bagian Pencarian -->
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="locationInput" class="search-input" placeholder="Cari lokasi...">
+                <button id="searchBtn" class="search-button">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            <button id="currentLocationBtn" class="current-location-btn">
+                <i class="fas fa-location-crosshairs"></i> Lokasi Saya
+            </button>
+        </div>
+        
+        <!-- Kontainer Peta -->
+        <div id="map" class="map-container"></div>
+        
+        <!-- Panel Informasi Lokasi -->
+        <div id="locationInfo" class="location-info hidden">
+            <div class="info-header">
+                <h2 id="locationName" class="location-name">Nama Lokasi</h2>
+                <button id="closeInfoBtn" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="info-content">
+                <div class="info-item">
+                    <i class="fas fa-map-pin"></i>
+                    <div>
+                        <p id="address" class="info-value">Alamat Lengkap</p>
+                        <p class="info-label">Alamat</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-globe"></i>
+                    <div>
+                        <p id="coordinates" class="info-value">--°, --°</p>
+                        <p class="info-label">Koordinat</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-compass"></i>
+                    <div>
+                        <p id="country" class="info-value">Negara</p>
+                        <p class="info-label">Negara</p>
+                    </div>
+                </div>
+            </div>
+            <div class="info-actions">
+                <button id="directionsBtn" class="action-btn">
+                    <i class="fas fa-directions"></i> Petunjuk Arah
+                </button>
+                <button id="shareBtn" class="action-btn">
+                    <i class="fas fa-share-alt"></i> Bagikan
+                </button>
+            </div>
+        </div>
+        
+        <!-- Pesan Error (awalnya tersembunyi) -->
+        <div id="errorMessage" class="error-message hidden">
+            <p>Lokasi tidak ditemukan. Silakan coba lagi.</p>
+        </div>
+        
+        <!-- Pesan Loading (awalnya tersembunyi) -->
+        <div id="loadingMessage" class="loading-message hidden">
+            <div class="spinner"></div>
+            <p>Mencari lokasi...</p>
+        </div>
+    </div>
+    
+    <!-- Memuat Leaflet JS untuk peta -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Menghubungkan ke file JavaScript eksternal -->
+    <script src="script.js"></script>
+</body>
+</html>
